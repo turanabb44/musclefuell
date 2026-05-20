@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş və Qeydiyyat | MuscleFuel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --red: #ff3e3e;
+            --yellow: #fbc02d;
+            --black: #0a0a0a;
+            --gray: #161616;
+        }
+        body { background: var(--black); color: white; font-family: sans-serif; text-align: center; margin: 0; padding: 20px; display: flex; align-items: center; justify-content: center; height: 100vh; }
+        
+        .auth-container { width: 100%; max-width: 400px; background: var(--gray); padding: 40px 30px; border-radius: 15px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        h2 { color: var(--red); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 30px; }
+        input { width: 100%; padding: 15px; margin: 10px 0; background: #222; border: 1px solid #444; color: white; border-radius: 8px; box-sizing: border-box; outline: none; transition: 0.3s; }
+        input:focus { border-color: var(--red); }
+        button { width: 100%; padding: 15px; background: var(--red); border: none; color: white; font-weight: bold; cursor: pointer; border-radius: 8px; text-transform: uppercase; margin-top: 10px; transition: 0.3s; }
+        button:hover { background: #d32f2f; transform: translateY(-2px); }
+
+        .reg-link { margin-top: 20px; font-size: 14px; color: #888; }
+        .reg-link a { color: var(--yellow); text-decoration: none; font-weight: bold; cursor: pointer; }
+        .nav-back { display: inline-block; margin-top: 25px; color: #666; text-decoration: none; font-size: 13px; transition: 0.3s; }
+        .nav-back:hover { color: white; }
+
+        /* Qeydiyyat formunu başlanğıcda gizlədirik */
+        #registerFormArea { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="loginFormArea" class="auth-container">
+        <h2>Müştəri Girişi</h2>
+        <form id="mainLoginForm">
+            <input type="text" id="username" placeholder="İstifadəçi adı" required>
+            <input type="password" id="password" placeholder="Şifrə" required>
+            <button type="submit">DAXİL OL</button>
+        </form>
+        
+        <div class="reg-link">
+            Hesabınız yoxdur? <a onclick="showRegister()">Qeydiyyatdan keçin</a>
+        </div>
+        <a href="index.html" class="nav-back">← Ana səhifəyə qayıt</a>
+    </div>
+
+    <div id="registerFormArea" class="auth-container">
+        <h2>Yeni Qeydiyyat</h2>
+        <form id="mainRegisterForm">
+            <input type="text" id="regUsername" placeholder="Yeni istifadəçi adı" required>
+            <input type="password" id="regPassword" placeholder="Şifrə təyin edin (min. 8)" required>
+            <button type="submit" style="background: var(--yellow); color: black;">HESABI YARAT</button>
+        </form>
+        
+        <div class="reg-link">
+            Artıq hesabınız var? <a onclick="showLogin()">Giriş edin</a>
+        </div>
+        <a href="index.html" class="nav-back">← Ana səhifəyə qayıt</a>
+    </div>
+
+    <script>
+        const loginArea = document.getElementById("loginFormArea");
+        const registerArea = document.getElementById("registerFormArea");
+
+        // Panellər arası keçid funksiyaları
+        function showRegister() {
+            loginArea.style.display = "none";
+            registerArea.style.display = "block";
+        }
+
+        function showLogin() {
+            registerArea.style.display = "none";
+            loginArea.style.display = "block";
+        }
+
+        // QEYDİYYAT PROSESİ
+        document.getElementById("mainRegisterForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const u = document.getElementById("regUsername").value.trim();
+            const p = document.getElementById("regPassword").value;
+
+            if(p.length < 8) {
+                alert("Şifrə minimum 8 simvol olmalıdır!");
+                return;
+            }
+
+            let users = JSON.parse(localStorage.getItem("muscleUsers")) || [];
+            
+            // Adın bazada olub-olmadığını yoxla
+            if(users.some(user => user.username === u)) {
+                alert("Bu istifadəçi adı artıq mövcuddur!");
+                return;
+            }
+
+            // İstifadəçini yaddaşa əlavə et
+            users.push({username: u, password: p});
+            localStorage.setItem("muscleUsers", JSON.stringify(users));
+
+            alert("Qeydiyyat uğurla tamamlandı! İndi daxil ola bilərsiniz.");
+            showLogin();
+        });
+
+        // GİRİŞ PROSESİ (Həqiqi yoxlama)
+        document.getElementById("mainLoginForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const u = document.getElementById("username").value.trim();
+            const p = document.getElementById("password").value;
+
+            let users = JSON.parse(localStorage.getItem("muscleUsers")) || [];
+            
+            // İstifadəçini bazada tapırıq
+            const userMatch = users.find(user => user.username === u && user.password === p);
+
+            if(userMatch) {
+                localStorage.setItem("isLoggedIn", "true");
+                localStorage.setItem("userName", u);
+                window.location.href = "index.html"; // Ana səhifəyə atır
+            } else {
+                alert("İstifadəçi adı və ya şifrə səhvdir! Əgər hesabınız yokdursa qeydiyyatdan keçin.");
+            }
+        });
+    </script>
+</body>
+</html>

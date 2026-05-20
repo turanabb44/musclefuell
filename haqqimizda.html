@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haqqımızda | MuscleFuel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Oswald:wght@300;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff3e3e;
+            --accent-color: #fbc02d;
+            --dark-black: #050505;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--dark-black);
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: #000;
+            padding: 15px 5%;
+            border-bottom: 3px solid var(--primary-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo { font-family: 'Orbitron', sans-serif; font-size: 24px; font-weight: 900; text-decoration: none; color: white; }
+        .logo span { color: var(--primary-color); }
+
+        /* Hero Section with Background Image */
+        .about-hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Parallax effekti */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .hero-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(50px, 12vw, 110px);
+            text-transform: uppercase;
+            margin: 0;
+            letter-spacing: 20px;
+            font-weight: 900;
+            text-shadow: 0 0 20px rgba(255, 62, 62, 0.5);
+        }
+
+        .sub-slogan {
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 5px;
+            color: white;
+            background: var(--primary-color);
+            padding: 5px 20px;
+            margin-top: 20px;
+            font-size: clamp(10px, 2vw, 14px);
+        }
+
+        /* Story Section */
+        .story-section {
+            padding: 100px 10%;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .story-text {
+            flex: 1.2;
+            min-width: 300px;
+        }
+
+        .story-text h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 50px;
+            margin-bottom: 30px;
+            color: white;
+            text-transform: uppercase;
+        }
+
+        .story-text p {
+            line-height: 1.9;
+            color: #bbb;
+            font-size: 19px;
+            margin-bottom: 25px;
+        }
+
+        /* Kreativ Element: Info Box instead of Image */
+        .kreativ-box {
+            flex: 0.8;
+            min-width: 300px;
+            padding: 40px;
+            background: #0a0a0a;
+            border-right: 8px solid var(--primary-color);
+            border-bottom: 8px solid var(--primary-color);
+            position: relative;
+            box-shadow: 20px 20px 0px #151515;
+        }
+
+        .kreativ-box h4 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--primary-color);
+            font-size: 22px;
+            margin-top: 0;
+        }
+
+        .stat-row {
+            margin: 20px 0;
+            border-bottom: 1px solid #222;
+            padding-bottom: 10px;
+        }
+
+        .stat-row span {
+            display: block;
+            font-family: 'Oswald', sans-serif;
+            font-size: 35px;
+            color: white;
+        }
+
+        .stat-row label {
+            color: #555;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 80px 10%;
+            background: #000;
+        }
+
+        .feature-card {
+            padding: 60px 40px;
+            background: #050505;
+            border: 1px solid #111;
+            transition: 0.4s;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            background: #0a0a0a;
+            border-color: var(--primary-color);
+            transform: translateY(-10px);
+        }
+
+        .feature-card i {
+            font-size: 50px;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+        }
+
+        .feature-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .quote-banner {
+            padding: 100px 20px;
+            background: var(--primary-color);
+            color: black;
+            text-align: center;
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(28px, 6vw, 45px);
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        footer { padding: 40px; text-align: center; color: #333; font-size: 12px; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">MUSCLE<span>FUEL</span></a>
+        <a href="index.html" style="color: white; text-decoration: none; font-size: 12px; font-family: 'Orbitron';">ANA SƏHİFƏ</a>
+    </header>
+
+    <section class="about-hero">
+        <h1 class="hero-title">BİZ KİMİK?</h1>
+        <p class="sub-slogan">SƏRHƏDLƏRİ AŞMAQ ÜÇÜN SƏNƏ LAZIM OLAN TƏK ÜNVAN!</p>
+    </section>
+
+    <section class="story-section">
+        <div class="story-text">
+            <h2>HEKAYƏMİZ</h2>
+            <p>
+                MuscleFuel, sadəcə bir mağaza deyil, bir hədəf nöqtəsidir. Biz Azərbaycanın idman sahəsindəki boşluğu doldurmaq və hər bir idmançıya layiq olduğu ən yüksək keyfiyyəti təqdim etmək üçün yola çıxdıq.
+            </p>
+            <p>
+                Məqsədimiz bazarda olan saxta və keyfiyyətsiz məhsullara qarşı "Orijinal Keyfiyyət" qalxanını yaratmaqdır. MuscleFuel-dən aldığınız hər bir məhsul bizim zəmanətimiz altındadır.
+            </p>
+        </div>
+
+        <div class="kreativ-box">
+            <h4>XİDMƏT GÖSTƏRİCİLƏRİ</h4>
+            <div class="stat-row">
+                <span>100%</span>
+                <label>Orijinallıq Zəmanəti</label>
+            </div>
+            <div class="stat-row">
+                <span>24/7</span>
+                <label>Müştəri Dəstəyi</label>
+            </div>
+            <div class="stat-row">
+                <span>+15.000</span>
+                <label>Məmnun İdmançı</label>
+            </div>
+        </div>
+    </section>
+
+    <div class="features-grid">
+        <div class="feature-card">
+            <i class="fa-solid fa-check-double"></i>
+            <h3>KEYFİYYƏT</h3>
+            <p>Laboratoriya sınaqlarından keçmiş sertifikatlı məhsullar.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fa-solid fa-bolt-lightning"></i>
+            <h3>SÜRƏT</h3>
+            <p>Sizin vaxtınız dəyərlidir. Sifarişləri ən qısa zamanda çatdırırıq.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fa-solid fa-medal"></i>
+            <h3>ETİBAR</h3>
+            <p>Dünyanın ən çox etibar edilən brendlərini bir məkanda topladıq.</p>
+        </div>
+    </div>
+
+    <div class="quote-banner">
+        GÜC SƏNİN DAXİLİNDƏDİR, BİZ SADƏCƏ ONU OYADIRIQ!
+    </div>
+
+    <footer>
+        <p>MUSCLEFUEL PREMIUM | 2026</p>
+    </footer>
+
+</body>
+</html>

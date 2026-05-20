@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MuscleFuel | Premium Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #ff3e3e; 
+            --accent-color: #fbc02d;  
+            --dark-black: #0a0a0a;
+            --card-gray: #161616;
+            --panel-footer: #3d3635; 
+        }
+            .privacy-guarantee {
+             background: rgba(46, 204, 113, 0.1);
+            color: #2ecc71;
+            padding: 10px;
+            border: 1px dashed #2ecc71;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+}
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--dark-black);
+            color: white;
+            text-align: center;
+        }
+
+        /* Navbar */
+        header {
+            background: #000;
+            padding: 15px 5%;
+            border-bottom: 3px solid var(--primary-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 26px;
+            text-transform: uppercase;
+            font-weight: 900;
+            font-family: 'Arial Black', sans-serif;
+        }
+
+        .logo span { color: var(--primary-color); }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--primary-color); }
+
+        .user-login-icon {
+            color: white;
+            font-size: 20px;
+            text-decoration: none;
+            transition: 0.3s;
+            border: 1px solid #333;
+            padding: 8px 12px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-login-icon:hover {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+            background: rgba(255, 62, 62, 0.1);
+        }
+
+        #welcomeBtn {
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--accent-color);
+            font-size: 13px;
+            border: 1px solid var(--accent-color);
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: none;
+        }
+
+        .basket-container {
+            position: relative;
+            display: none; 
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #333;
+            padding: 8px 12px;
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .basket-container:hover { border-color: var(--accent-color); color: var(--accent-color); }
+        .basket-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--primary-color);
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 50%;
+            font-weight: bold;
+            display: none;
+        }
+
+        /* YAN SƏBƏT PANELİ */
+        .side-cart {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 350px;
+            height: 100%;
+            background: #111;
+            z-index: 3000;
+            transition: 0.4s;
+            box-shadow: -10px 0 20px rgba(0,0,0,0.5);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .side-cart.active { right: 0; }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+            padding-bottom: 15px;
+        }
+
+        #cartItemsList {
+            flex-grow: 1;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #1a1a1a;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 3px solid var(--primary-color);
+        }
+
+        .cart-item h4 { margin: 0; font-size: 14px; width: 70%; }
+        .cart-item p { margin: 5px 0 0; color: var(--primary-color); font-weight: bold; }
+        
+        .remove-btn {
+            background: none;
+            border: none;
+            color: #ff3e3e;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        /* CHECKOUT MODAL CSS */
+        .checkout-modal {
+            display: none;
+            position: fixed;
+            z-index: 4000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            overflow-y: auto;
+        }
+
+        .checkout-content {
+            background: #161616;
+            margin: 5% auto;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 15px;
+            border: 1px solid var(--primary-color);
+            text-align: left;
+        }
+
+        .checkout-content h2 { color: var(--accent-color); margin-bottom: 20px; }
+
+        .checkout-form input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            background: #222;
+            border: 1px solid #444;
+            color: white;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            text-transform: uppercase;
+        }
+
+        /* İSTİFADƏÇİ PANELİ CSS */
+        #userPanelSection {
+            display: none; 
+            padding: 30px 5%;
+            background: linear-gradient(to bottom, #000, #0a0a0a);
+        }
+
+        .user-dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .user-card {
+            background: var(--card-gray);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #333;
+            text-align: left;
+            position: relative;
+        }
+
+        .user-card h3 { 
+            margin-top: 0; 
+            font-size: 18px; 
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .coupon-code {
+            background: linear-gradient(45deg, var(--primary-color), #900);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px dashed white;
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .order-row {
+            background: #222;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+        }
+
+        .status-badge {
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 3px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        /* Arnold Section */
+        .arnold-section {
+            background: #000;
+            padding: 40px 20px;
+        }
+
+        .arnold-img-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            border: 2px solid #333;
+            border-radius: 15px;
+            overflow: hidden;
+            background: #111;
+        }
+
+        .arnold-img-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .main-title {
+            font-size: 2rem;
+            margin-top: 30px;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            padding: 0 15px;
+            line-height: 1.2;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .quote {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #ddd;
+            max-width: 750px;
+            margin: 20px auto;
+            font-family: 'Verdana', sans-serif;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        /* Category Grid */
+        .products { padding: 50px 5%; }
+        
+        .section-header {
+            margin-bottom: 40px;
+            font-size: 24px;
+            text-transform: uppercase;
+            border-left: 5px solid var(--primary-color);
+            display: inline-block;
+            padding-left: 15px;
+            font-weight: 900;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .category-panel {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .category-panel:hover {
+            transform: scale(1.03);
+            border-color: var(--primary-color);
+        }
+
+        .panel-img {
+            height: 160px;
+            background-size: cover;
+            background-position: center;
+            background-color: white;
+        }
+
+        .panel-label {
+            background-color: var(--panel-footer);
+            color: white;
+            padding: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.95);
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background-color: #111;
+            margin: 5% auto;
+            padding: 30px;
+            width: 85%;
+            border-radius: 20px;
+            border: 1px solid var(--primary-color);
+        }
+
+        .close { color: #fff; float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+
+        .product-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .product-item {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 15px;
+            transition: 0.3s;
+            border: 1px solid #333;
+            text-align: center;
+        }
+        
+        .product-item:hover { border-color: var(--primary-color); transform: translateY(-5px); }
+
+        .product-item img { 
+            width: 100%; 
+            height: 200px; 
+            object-fit: contain; 
+            margin-bottom: 15px; 
+            background: white;
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .product-item h3 { font-size: 18px; margin: 10px 0; font-family: 'Oswald', sans-serif; }
+
+        .contact-footer {
+            padding: 40px;
+            background: #000;
+            font-size: 14px;
+            border-top: 1px solid #222;
+        }
+
+        
+        .crud-buttons{
+            display:flex;
+            gap:10px;
+            justify-content:center;
+            margin-top:15px;
+            flex-wrap:wrap;
+        }
+
+        .crud-btn{
+            width:45px;
+            height:45px;
+            border:none;
+            border-radius:10px;
+            cursor:pointer;
+            font-size:18px;
+            transition:0.3s;
+            color:white;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        }
+
+        .cart-btn{ background: var(--primary-color); }
+        .edit-btn{ background: #2196F3; }
+        .delete-btn{ background: #f44336; }
+        .view-btn{ background: #4CAF50; }
+
+        .crud-btn:hover{
+            transform: scale(1.08);
+            opacity:0.9;
+        }
+
+
+        @media (max-width: 1100px) { 
+            .category-grid { grid-template-columns: repeat(2, 1fr); }
+            .nav-links { display: none; } 
+            .side-cart { width: 100%; right: -100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">MUSCLE<span>FUEL</span></div>
+            
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li><a href="index.html">Ana Səhifə</a></li>
+                    <li><a href="#shop">Məhsullar</a></li>
+                    <li><a href="haqqimizda.html">Haqqımızda</a></li>
+                    <li><a href="filiallar.html">Filiallar</a></li>
+                    <li><a href="elaqe.html">Əlaqə</a></li>
+                </ul>
+                <div class="basket-container" id="basketBtn" onclick="toggleCart()" title="Səbət">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="basketCount" class="basket-badge">0</span>
+                </div>
+                <a href="login.html" id="navLoginBtn" class="user-login-icon" title="Daxil ol">
+                    <i class="fa-solid fa-user"></i>
+                </a>
+                <div id="welcomeBtn" onclick="askLogout()">XOŞ GƏLMİSİNİZ, <span id="displayUserName"></span></div>
+            </div>
+        </nav>
+    </header>
+
+    <div id="sideCart" class="side-cart">
+        <div class="cart-header">
+            <h3>SƏBƏTİNİZ</h3>
+            <i class="fa-solid fa-xmark" onclick="toggleCart()" style="cursor:pointer; font-size:24px;"></i>
+        </div>
+        
+        <div id="cartItemsList"></div>
+
+        <div class="cart-footer" style="border-top:1px solid #333; padding-top:20px; margin-top:10px;">
+            <div style="margin-bottom:15px;">
+                <input type="text" id="promoCodeInput" placeholder="Endirim kodu" style="width:60%; padding:8px; background:#222; border:1px solid #444; color:white; border-radius:4px;">
+                <button onclick="applyPromoCode()" style="width:35%; padding:8px; background:var(--primary-color); border:none; color:white; cursor:pointer; border-radius:4px;">Tətbiq et</button>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:16px; margin-bottom:5px;">
+                <span>MƏHSULLAR:</span>
+                <span id="subtotalDisplay">0 AZN</span>
+            </div>
+            <div id="discountRow" style="display:none; justify-content:space-between; font-weight:bold; font-size:16px; color:#4CAF50; margin-bottom:5px;">
+                <span>ENDİRİM (20%):</span>
+                <span id="discountAmountDisplay">-0 AZN</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:18px;">
+                <span>TOPLAM CƏM:</span>
+                <span id="totalPriceDisplay" style="color:var(--primary-color)">0 AZN</span>
+            </div>
+            <button onclick="openAddressPanel()" style="width:100%; padding:15px; background:var(--accent-color); border:none; color:black; font-weight:bold; margin-top:15px; cursor:pointer; border-radius:5px;">SİFARİŞİ TAMAMLA</button>
+        </div>
+    </div>
+
+    <div id="addressModal" class="checkout-modal">
+        <div class="checkout-content">
+            <span class="close" onclick="closeAddressModal()">&times;</span>
+            <h2><i class="fa-solid fa-truck-fast"></i> Çatdırılma Məlumatları</h2>
+            <div class="checkout-form">
+                <input type="text" id="orderName" placeholder="Ad və Soyad">
+                <input type="email" id="orderEmail" placeholder="Gmail ünvanı">
+                <input type="text" id="orderPhone" placeholder="Əlaqə nömrəsi">
+                <input type="text" id="orderAddress" placeholder="Tam ünvan">
+                <button class="checkout-btn" onclick="openPaymentPanel()">Davam et (Ödəniş)</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="paymentModal" class="checkout-modal">
+        <div class="checkout-content">
+            <span class="close" onclick="closePaymentModal()">&times;</span>
+            <h2><i class="fa-solid fa-credit-card"></i> Kart Məlumatları</h2>
+            <div class="checkout-form">
+        <div class="privacy-guarantee">
+            <i class="fa-solid fa-lock"></i> Məlumatların 100% qorunmasına qaranti verilir.
+        </div>
+                <input type="text" id="cardNumber" maxlength="16" placeholder="Kart nömrəsi (16 rəqəmli)" oninput="checkPaymentInputs()">
+                <div style="display:flex; gap:10px;">
+                    <input type="text" id="cardDate" placeholder="AA/İİ" style="width:50%;" oninput="checkPaymentInputs()">
+                    <input type="text" id="cardCvv" placeholder="CVV" style="width:50%;" oninput="checkPaymentInputs()">
+                </div>
+                <div style="margin-bottom:15px; font-size:18px; font-weight:bold; color:var(--primary-color); text-align:center;">
+                    ÖDƏNİLƏCƏK MƏBLƏĞ: <span id="finalPayAmount">0</span> AZN
+                </div>
+                <button class="checkout-btn" id="confirmPaymentBtn" onclick="completeOrder()" disabled style="opacity:0.5; cursor:not-allowed;">
+                    ÖDƏNİŞİ TƏSDİQLƏ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <section id="userPanelSection">
+        <div class="user-dashboard">
+            <div class="user-card">
+                <h3><i class="fa-solid fa-ticket"></i> Özəl Kuponlar</h3>
+                <p style="font-size: 13px; color: #888;">Sənin üçün aktiv endirim kodu:</p>
+                <div class="coupon-code">MUSCLE2026</div>
+                <p style="font-size: 11px; color: #666; margin-top: 10px;">* Bütün proteinlərdə 20% endirim.</p>
+            </div>
+            <div class="user-card">
+                <h3><i class="fa-solid fa-box"></i> Sifarişlərin</h3>
+                <div class="order-row">
+                    <span>Whey Gold 2.2kg</span>
+                    <span class="status-badge" style="background: rgba(251, 192, 45, 0.2); color: var(--accent-color);">Kuryerdə</span>
+                </div>
+                <div class="order-row">
+                    <span>Creatine Nutrex</span>
+                    <span class="status-badge" style="background: rgba(76, 175, 80, 0.2); color: #4CAF50;">Çatdırıldı</span>
+                </div>
+            </div>
+            <div class="user-card">
+                <h3><i class="fa-solid fa-lightbulb"></i> Günün Məsləhəti</h3>
+                <div style="background: #1a1a1a; padding: 12px; border-radius: 8px; border: 1px solid var(--accent-color); font-size: 13px; line-height: 1.4;">
+                    "Əzələni sadəcə qaldırma, onu hiss et!" <br> Məşqdən sonra kreatin qəbulu bərpanı sürətləndirir.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="arnold-section">
+        <div class="arnold-img-container">
+            <img src="https://karnaval.my1.ru/_sf/5/578.jpg" alt="Arnold Schwarzenegger">
+        </div>
+        <h1 class="main-title">Patience is needed to develop, and we welcome impatient people to our site.</h1>
+        <p class="quote">"The worst thing I can be is the same as everybody else. I hate that." — Arnold Schwarzenegger</p>
+    </section>
+
+    <section id="shop" class="products">
+        <h2 class="section-header">MƏHSULLARIMIZ</h2>
+        <div class="category-grid">
+            <div class="category-panel" onclick="showCategory('protein')">
+                <div class="panel-img" style="background-image: url('https://vitaminberry.com/cdn/shop/articles/Copy_of_Untitled_-_Edited.jpg?v=1671195230');"></div>
+                <div class="panel-label">PROTEİN</div>
+            </div>
+            <div class="category-panel" onclick="showCategory('kreatin')">
+                <div class="panel-img" style="background-image: url('https://fuelled.in/cdn/shop/files/Fuelled-CreatineMonohydrate.jpg?v=1682420035&width=2048');"></div>
+                <div class="panel-label">KREATİN</div>
+            </div>
+            <div class="category-panel" onclick="showCategory('gainer')">
+                <div class="panel-img" style="background-image: url('https://media.post.rvohealth.io/wp-content/uploads/2025/07/Best-Protein-Powders-for-weight-gain-2025-Header-1296x728-1.jpg');"></div>
+                <div class="panel-label">GAİNER</div>
+            </div>
+            <div class="category-panel" onclick="showCategory('bcaa')">
+                <div class="panel-img" style="background-image: url('https://mycf.in/cdn/shop/files/B0F4DDMZXF.MAIN.jpg?v=1747025309&width=1946');background-size: contain; background-repeat: no-repeat;"></div>
+                <div class="panel-label">BCAA</div>
+            </div>
+            <div class="category-panel" onclick="showCategory('amino')">
+                <div class="panel-img" style="background-image: url('https://ironmaxx.az/wp-content/uploads/german-forge-amino-professional-500-compresse-jpg.jpg');background-size: contain; background-repeat: no-repeat;"></div>
+                <div class="panel-label">AMİNO</div>
+            </div>
+            <div class="category-panel" onclick="showCategory('energetik')">
+                <div class="panel-img" style="background-image: url('https://squeezy.ru/upload/iblock/7d3/xwrmoqizjurdw3x2s2x2cszl9t801mzm.jpg');background-size: contain; background-repeat: no-repeat;"></div>
+                <div class="panel-label">ENERGETİK</div>
+            </div>
+            <div class="category-panel" onclick="showCategory('piy')">
+                <div class="panel-img" style="background-image: url('https://cdn03.ciceksepeti.com/cicek/kcm52044702-1/L/nutrex-lipo-6-black-120-kapsul-kcm52044702-1-cff1a9f4de2b44a9884a8a6e581a460a.jpg');background-size: contain; background-repeat: no-repeat;"></div>
+                <div class="panel-label">PİYYANDIRICILAR</div>
+            </div>
+            <div class="category-panel" onclick="showCategory('qida')">
+                <div class="panel-img" style="background-image: url('https://i.guim.co.uk/img/media/43fcb2755dbb0d23191dcb76cc5eafd5020184f6/269_84_4390_3512/master/4390.jpg?width=1200&quality=85&auto=format&fit=max&s=95300a6f661238f65052d32185325ab3');"></div>
+                <div class="panel-label">FİTNESS QİDA</div>
+            </div>
+            <div class="category-panel" onclick="showCategory('aksesuar')">
+                <div class="panel-img" style="background-image: url('https://m.media-amazon.com/images/I/81twJJmPyYL._AC_SX679_.jpg');"></div>
+                <div class="panel-label">AKSESUARLAR</div>
+            </div>
+            <div class="category-panel" style="background:#111; border: 1px solid #333;" onclick="showCategory('all')">
+                <div class="panel-img" style="background-image: url('https://www.bigmusclesnutrition.com/cdn/shop/files/1_3fcfeba4-a973-451e-8f23-b61fb0c3457c.png?v=1776424399');"></div>
+                <div class="panel-label">HAMISINA BAX</div>
+            </div>
+        </div>
+    </section>
+
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle" style="color: var(--accent-color); font-family: 'Orbitron';"></h2>
+            <div id="modalProducts" class="product-list"></div>
+        </div>
+    </div>
+
+    <footer class="contact-footer">
+        <p>📞 +994 50 985 44 44 | ✉️ strongwithmusclefuel@gmail.com</p>
+        <button onclick="changeTheme()" style="margin-top: 10px; padding: 5px 15px; cursor: pointer; border-radius: 5px; background: #222; color: white; border: 1px solid #444;">Rəngi Dəyiş</button>
+    </footer>
+
+    <script>
+        let basket = JSON.parse(localStorage.getItem('muscleFuelBasket')) || [];
+        let isDiscountApplied = false;
+        let finalTotal = 0;
+
+        const categoryData = {
+            protein: [
+                { name: "Gold Standard Whey 2.27kg", price: 145, img: "https://cdn11.bigcommerce.com/s-ilgxsy4t82/images/stencil/1280x1280/products/287911/892324/61eV76T6R3L__70387.1719831584.jpg?c=1&imbypass=on" },
+                { name: "MyProtein Impact Whey 2.5kg", price: 125, img: "https://product.hstatic.net/1000185761/product/2_5_socola_82ed5ad0bcd24ed18d69dc3db2ce2063.png" },
+                { name: "ISO 100 Dymatize 2.2kg", price: 185, img: "https://cdn.pji.nu/product/standard/800/4215745.jpg" }
+            ],
+            kreatin: [
+                { name: "Protein ocn Creatine 250q", price: 45, img: "https://www.fit365.com.tr/picture500x0/protein-ocn-creatine-creapure-250-g.png" },
+                { name: "Optimum Nutrition Creatine 317q", price: 55, img: "https://supplementler2.sm.mncdn.com/Assets/Supplementler/Thumbs/optimum_micronized_creatine_powder_317_gr_80072.jpeg" }
+            ],
+            gainer: [
+                { name: "Serious Mass 2.7kg", price: 110, img: "https://strgimgr.b-cdn.net/img/product/840/af586ffa-fd97-454f-a05e-599ec72f72c3.jpeg?width=384&height=384&quality=90" },
+                { name: "Mutant Mass 6.8kg", price: 320, img: "https://static.wixstatic.com/media/abc024_ba4bb63749f3486da7fa37ca5f34faf9~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg" }
+            ],
+            amino: [
+                { name: "Amino hardcore", price: 70, img: "https://m.media-amazon.com/images/I/61uHzT8yWeL._AC_UF1000,1000_QL80_.jpg" },
+                { name: "Amino 5500 max", price: 90, img: "https://olimp.az/144-large_default/amino-5500-400-capsules.jpg" }
+            ],
+            bcaa: [
+                { name: "BCAA 1000 Caps", price: 60, img: "https://m.media-amazon.com/images/I/71Z0D-SidVL._AC_UF894,1000_QL80_.jpg" },
+                { name: "Xtend BCAA 30 Serv", price: 70, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxHaB7MBcoVsQIFul2FdcOURACR2oi2jrjdA&s" }
+            ],
+            energetik: [
+                { name: "Cellucor C4 Original", price: 65, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8F-QJmRKTZAnuTPyHVw5TKihnmJrjrv8KvA&s" },
+                { name: "The Curse Pre-Workout", price: 60, img: "https://taniekosmetyki.co.uk/hpeciai/83ae5a2c40c64525d537709c2b6fe2f6/eng_pl_JNX-Sports-The-Curse-Stim-Free-Pump-Pre-Workout-Powder-for-Muscle-Pump-Blue-Raspberry-572g-35062_1.jpg" }
+            ],
+            piy: [
+                { name: "Lipo-6 Black Ultra", price: 65, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTc_JpEXfyFuqA_YcNCXNhadBVF03WDvyTMMA&s" },
+                { name: "Animal Cuts 42 Packs", price: 80, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYyeFxubWrGcV3BIcObiGZkYzJSoXrpOt2VQ&s" }
+            ],
+            qida: [
+                { name: "Protein Bar 35g", price: 2, img: "https://shop.biotechusa.com/cdn/shop/files/ProteinBar_35g_double_choco.png?v=1710404350" },
+                { name: "Quest Bar 60g", price: 3, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzYymqWeHk2RDPhMmlcsbSgsoB_Wngf3BuWA&s" }
+            ],
+            aksesuar: [
+                { name: "SmartShake Shaker", price: 9, img: "https://m.media-amazon.com/images/I/71c+TS9wESL._AC_SY300_SX300_QL70_FMwebp_.jpg" },
+                { name: "İdman biləkliyi", price: 8, img: "https://m.media-amazon.com/images/I/8100OjHSamL._AC_UL480_FMwebp_QL65_.jpg" }
+            ]
+        };
+
+        function toggleCart() {
+            document.getElementById("sideCart").classList.toggle("active");
+            renderCart();
+        }
+
+        function updateBasketBadge() {
+            const badge = document.getElementById("basketCount");
+            if(badge) {
+                badge.innerText = basket.length;
+                badge.style.display = basket.length > 0 ? "block" : "none";
+            }
+        }
+
+        function addToBasket(name, price) {
+            const isLoggedIn = localStorage.getItem("isLoggedIn");
+            if(isLoggedIn !== "true") {
+                alert("Zəhmət olmasa əvvəlcə daxil olun!");
+                window.location.href = "login.html";
+                return;
+            }
+            basket.push({ name: name, price: price });
+            localStorage.setItem('muscleFuelBasket', JSON.stringify(basket));
+            updateBasketBadge();
+            renderCart();
+            document.getElementById("sideCart").classList.add("active");
+        }
+
+        function removeFromBasket(index) {
+            basket.splice(index, 1);
+            localStorage.setItem('muscleFuelBasket', JSON.stringify(basket));
+            updateBasketBadge();
+            renderCart();
+        }
+
+        function renderCart() {
+            const list = document.getElementById("cartItemsList");
+            const subtotalEl = document.getElementById("subtotalDisplay");
+            const totalEl = document.getElementById("totalPriceDisplay");
+            const discountRow = document.getElementById("discountRow");
+            const discountAmountEl = document.getElementById("discountAmountDisplay");
+            
+            list.innerHTML = "";
+            let subtotal = 0;
+
+            basket.forEach((item, index) => {
+                subtotal += item.price;
+                list.innerHTML += `
+                    <div class="cart-item">
+                        <div>
+                            <h4>${item.name}</h4>
+                            <p>${item.price} AZN</p>
+                        </div>
+                        <button class="remove-btn" onclick="removeFromBasket(${index})">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>`;
+            });
+
+            subtotalEl.innerText = subtotal + " AZN";
+            
+            if(isDiscountApplied) {
+                let discount = subtotal * 0.20;
+                finalTotal = subtotal - discount;
+                discountRow.style.display = "flex";
+                discountAmountEl.innerText = "-" + discount.toFixed(2) + " AZN";
+            } else {
+                finalTotal = subtotal;
+                discountRow.style.display = "none";
+            }
+
+            totalEl.innerText = finalTotal.toFixed(2) + " AZN";
+        }
+
+        function applyPromoCode() {
+            const code = document.getElementById("promoCodeInput").value;
+            if(code === "MUSCLE2026") {
+                isDiscountApplied = true;
+                alert("Təbriklər! 20% endirim tətbiq olundu.");
+                renderCart();
+            } else {
+                alert("Yanlış kupon kodu!");
+                isDiscountApplied = false;
+                renderCart();
+            }
+        }
+
+        // --- CHECKOUT MƏRHƏLƏLƏRİ ---
+        function openAddressPanel() {
+            if(basket.length === 0) {
+                alert("Səbətiniz boşdur!");
+                return;
+            }
+            toggleCart();
+            document.getElementById("addressModal").style.display = "block";
+        }
+
+        function closeAddressModal() { document.getElementById("addressModal").style.display = "none"; }
+
+        function openPaymentPanel() {
+            const name = document.getElementById("orderName").value;
+            const email = document.getElementById("orderEmail").value;
+            const phone = document.getElementById("orderPhone").value;
+            const address = document.getElementById("orderAddress").value;
+
+            if(!name || !email || !phone || !address) {
+                alert("Zəhmət olmasa bütün məlumatları doldurun!");
+                return;
+            }
+            closeAddressModal();
+            document.getElementById("paymentModal").style.display = "block";
+            document.getElementById("finalPayAmount").innerText = finalTotal.toFixed(2);
+        }
+
+        function closePaymentModal() { document.getElementById("paymentModal").style.display = "none"; }
+
+        
+function checkPaymentInputs() {
+            const cardNumber = document.getElementById("cardNumber").value.trim();
+            const cardDate = document.getElementById("cardDate").value.trim();
+            const cardCvv = document.getElementById("cardCvv").value.trim();
+            const confirmBtn = document.getElementById("confirmPaymentBtn");
+
+            if(cardNumber && cardDate && cardCvv) {
+                confirmBtn.disabled = false;
+                confirmBtn.style.opacity = "1";
+                confirmBtn.style.cursor = "pointer";
+            } else {
+                confirmBtn.disabled = true;
+                confirmBtn.style.opacity = "0.5";
+                confirmBtn.style.cursor = "not-allowed";
+            }
+        }
+
+        async function completeOrder() {
+            const name = document.getElementById("orderName").value;
+            const email = document.getElementById("orderEmail").value;
+            const phone = document.getElementById("orderPhone").value;
+            const address = document.getElementById("orderAddress").value;
+
+            const basketText = basket.map(item => `${item.name} - ${item.price} AZN`).join("\n");
+
+            const orderData = {
+                ad_soyad: name,
+                email: email,
+                telefon: phone,
+                unvan: address,
+                mehsullar: basketText,
+                umumi_mebleg: finalTotal.toFixed(2) + " AZN"
+            };
+
+            try {
+                await fetch("https://formspree.io/f/xjglpeey", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(orderData)
+                });
+
+                alert("Sifarişiniz uğurla göndərildi!");
+                
+                basket = [];
+                localStorage.setItem('muscleFuelBasket', JSON.stringify(basket));
+                updateBasketBadge();
+                window.location.reload();
+
+            } catch(error) {
+                alert("Xəta baş verdi!");
+            }
+        }
+        // ---------------------------
+
+        function showCategory(cat) {
+            const modal = document.getElementById("productModal");
+            const title = document.getElementById("modalTitle");
+            const container = document.getElementById("modalProducts");
+            
+            if(cat === 'all') {
+                title.innerText = "BÜTÜN MƏHSULLAR";
+                container.innerHTML = "";
+                Object.values(categoryData).forEach(arr => {
+                    arr.forEach(item => container.innerHTML += createProductHTML(item));
+                });
+            } else {
+                title.innerText = cat.toUpperCase() + " ÇEŞİDLƏRİMİZ";
+                container.innerHTML = "";
+                if(categoryData[cat]) {
+                    categoryData[cat].forEach(item => {
+                        container.innerHTML += createProductHTML(item);
+                    });
+                } else {
+                    container.innerHTML = "<p>Bu kateqoriya üzrə məhsullar tezliklə əlavə olunacaq.</p>";
+                }
+            }
+            modal.style.display = "block";
+        }
+
+        function createProductHTML(item) {
+            return `
+                <div class="product-item">
+                    <img src="${item.img}">
+                    <h3>${item.name}</h3>
+                    <p style="color:var(--primary-color); font-weight:bold; font-size:18px;">${item.price} AZN</p>
+
+                    <div class="crud-buttons">
+                        <button class="crud-btn cart-btn" onclick="addToBasket('${item.name}', ${item.price})" title="Səbətə əlavə et">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </button>
+
+                        <button class="crud-btn edit-btn" onclick="editProduct('${item.name}')" title="Redaktə et">
+                            <i class="fa-solid fa-pen"></i>
+                        </button>
+
+                        <button class="crud-btn delete-btn" onclick="deleteProduct('${item.name}')" title="Sil">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+
+                        <button class="crud-btn view-btn" onclick="viewProduct('${item.name}', '${item.img}', ${item.price})" title="Bax">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>`;
+        }
+
+        
+        function editProduct(productName) {
+            const newName = prompt("Yeni məhsul adını daxil et:", productName);
+
+            if(newName && newName.trim() !== "") {
+                Object.keys(categoryData).forEach(category => {
+                    categoryData[category].forEach(item => {
+                        if(item.name === productName) {
+                            item.name = newName;
+                        }
+                    });
+                });
+
+                alert("Məhsul uğurla redaktə edildi!");
+                closeModal();
+                showCategory('all');
+            }
+        }
+
+        function deleteProduct(productName) {
+            if(confirm(productName + " silinsin?")) {
+
+                Object.keys(categoryData).forEach(category => {
+                    categoryData[category] = categoryData[category].filter(item => item.name !== productName);
+                });
+
+                alert("Məhsul silindi!");
+                closeModal();
+                showCategory('all');
+            }
+        }
+
+        function viewProduct(name, img, price) {
+            alert("Məhsul: " + name + "\nQiymət: " + price + " AZN");
+        }
+
+
+        function closeModal() { document.getElementById("productModal").style.display = "none"; }
+
+        function changeTheme() {
+            const r = Math.floor(Math.random()*40);
+            document.body.style.backgroundColor = `rgb(${r}, ${r}, ${r})`;
+        }
+
+        function checkLoginStatus() {
+            const isLoggedIn = localStorage.getItem("isLoggedIn");
+            const userName = localStorage.getItem("userName") || "İSTİFADƏÇİ"; 
+            const userPanel = document.getElementById("userPanelSection");
+            const loginBtn = document.getElementById("navLoginBtn");
+            const welcomeBtn = document.getElementById("welcomeBtn");
+            const displayUser = document.getElementById("displayUserName");
+            const basketBtn = document.getElementById("basketBtn");
+
+            if(isLoggedIn === "true") {
+                userPanel.style.display = "block"; 
+                loginBtn.style.display = "none";
+                welcomeBtn.style.display = "block"; 
+                displayUser.innerText = userName.toUpperCase(); 
+                basketBtn.style.display = "flex";  
+            } else {
+                userPanel.style.display = "none";
+                loginBtn.style.display = "flex";
+                welcomeBtn.style.display = "none";
+                basketBtn.style.display = "none"; 
+            }
+        }
+
+        function askLogout() {
+            if(confirm("Hesabdan çıxmaq istəyirsiniz?")) {
+                logout();
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem("isLoggedIn");
+            localStorage.removeItem("userName");
+            window.location.reload();
+        }
+
+        window.onclick = function(event) {
+            let pModal = document.getElementById("productModal");
+            if (event.target == pModal) closeModal();
+        }
+
+        window.onload = () => {
+            updateBasketBadge();
+            renderCart();
+            checkLoginStatus(); 
+        };
+    </script>
+</body>
+</html>
